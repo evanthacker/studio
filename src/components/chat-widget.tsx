@@ -11,15 +11,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Bot, MessageSquare, Send, User, X } from "lucide-react";
-import { PopoverClose } from "@radix-ui/react-popover";
+import { Bot, Send, User } from "lucide-react";
 
 type Message = {
   id: number;
@@ -108,106 +102,88 @@ export default function ChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-50">
-      <Popover>
-        <PopoverTrigger asChild>
-          <Button
-            size="icon"
-            className="rounded-full w-16 h-16 shadow-lg hover:scale-110 transition-transform duration-300"
-            aria-label="Open chat"
-          >
-            <MessageSquare className="w-8 h-8" />
-          </Button>
-        </PopoverTrigger>
-        <PopoverContent
-          side="top"
-          align="end"
-          className="w-80 md:w-96 h-[32rem] p-0 border-none shadow-2xl rounded-2xl"
-        >
-          <Card className="h-full flex flex-col rounded-2xl overflow-hidden">
-            <CardHeader className="flex flex-row items-center justify-between bg-primary text-primary-foreground">
-              <CardTitle className="font-headline">Chat</CardTitle>
-              <PopoverClose asChild>
-                 <Button variant="ghost" size="icon" className="hover:bg-primary/80 rounded-full">
-                    <X className="h-5 w-5" />
-                    <span className="sr-only">Close chat</span>
-                 </Button>
-              </PopoverClose>
-            </CardHeader>
-            <CardContent className="flex-1 p-4 overflow-hidden">
-              <ScrollArea className="h-full" viewportRef={scrollAreaViewport}>
-                <div className="space-y-4">
-                  {messages.map((message) => (
-                    <div
-                      key={message.id}
-                      className={cn(
-                        "flex items-end gap-2",
-                        message.sender === "user" && "justify-end"
-                      )}
-                    >
-                      {message.sender === "bot" && (
-                        <Avatar className="w-8 h-8">
-                          <AvatarFallback className="bg-accent text-accent-foreground">
-                            <Bot className="w-5 h-5" />
-                          </AvatarFallback>
-                        </Avatar>
-                      )}
-                      <p
-                        className={cn(
-                          "max-w-[75%] rounded-2xl px-4 py-2 text-sm break-words",
-                          message.sender === "user"
-                            ? "bg-secondary text-secondary-foreground rounded-br-none"
-                            : "bg-primary text-primary-foreground rounded-bl-none"
-                        )}
-                      >
-                        {message.text}
-                      </p>
-                      {message.sender === "user" && (
-                        <Avatar className="w-8 h-8">
-                          <AvatarFallback className="bg-secondary text-secondary-foreground">
-                            <User className="w-5 h-5" />
-                          </AvatarFallback>
-                        </Avatar>
-                      )}
-                    </div>
-                  ))}
-                   {isLoading && (
-                    <div className="flex items-end gap-2">
-                       <Avatar className="w-8 h-8">
-                          <AvatarFallback className="bg-accent text-accent-foreground">
-                            <Bot className="w-5 h-5" />
-                          </AvatarFallback>
-                        </Avatar>
-                        <p className="max-w-[75%] rounded-2xl px-4 py-2 text-sm bg-primary text-primary-foreground rounded-bl-none animate-pulse">
-                           ...
-                        </p>
-                    </div>
-                  )}
-                </div>
-              </ScrollArea>
-            </CardContent>
-            <CardFooter className="p-4 border-t">
-              <form
-                onSubmit={handleSendMessage}
-                className="flex w-full items-center space-x-2"
+    <div className="flex flex-col h-screen bg-background">
+      <header className="bg-primary text-primary-foreground p-4 shadow-md">
+        <h1 className="text-xl font-bold font-headline">Chatty</h1>
+      </header>
+      <div className="flex-1 overflow-hidden">
+        <ScrollArea className="h-full" viewportRef={scrollAreaViewport}>
+          <div className="p-4 md:p-6 space-y-4 max-w-4xl mx-auto">
+            {messages.map((message) => (
+              <div
+                key={message.id}
+                className={cn(
+                  "flex items-end gap-2",
+                  message.sender === "user" && "justify-end"
+                )}
               >
-                <Input
-                  id="message"
-                  placeholder="Type your message here..."
-                  className="flex-1"
-                  autoComplete="off"
-                  value={inputValue}
-                  onChange={(e) => setInputValue(e.target.value)}
-                  disabled={isLoading}
-                />
-                <Button type="submit" size="icon" disabled={isLoading || !inputValue.trim()} aria-label="Send message">
-                  <Send className="h-4 w-4" />
-                </Button>
-              </form>
-            </CardFooter>
-          </Card>
-        </PopoverContent>
-      </Popover>
+                {message.sender === "bot" && (
+                  <Avatar className="w-8 h-8">
+                    <AvatarFallback className="bg-accent text-accent-foreground">
+                      <Bot className="w-5 h-5" />
+                    </AvatarFallback>
+                  </Avatar>
+                )}
+                <p
+                  className={cn(
+                    "max-w-[75%] rounded-2xl px-4 py-2 text-sm break-words shadow",
+                    message.sender === "user"
+                      ? "bg-secondary text-secondary-foreground rounded-br-none"
+                      : "bg-primary text-primary-foreground rounded-bl-none"
+                  )}
+                >
+                  {message.text}
+                </p>
+                {message.sender === "user" && (
+                  <Avatar className="w-8 h-8">
+                    <AvatarFallback className="bg-secondary text-secondary-foreground">
+                      <User className="w-5 h-5" />
+                    </AvatarFallback>
+                  </Avatar>
+                )}
+              </div>
+            ))}
+            {isLoading && (
+              <div className="flex items-end gap-2">
+                <Avatar className="w-8 h-8">
+                  <AvatarFallback className="bg-accent text-accent-foreground">
+                    <Bot className="w-5 h-5" />
+                  </AvatarFallback>
+                </Avatar>
+                <p className="max-w-[75%] rounded-2xl px-4 py-2 text-sm bg-primary text-primary-foreground rounded-bl-none animate-pulse shadow">
+                  ...
+                </p>
+              </div>
+            )}
+          </div>
+        </ScrollArea>
+      </div>
+      <footer className="p-4 border-t bg-background">
+        <div className="max-w-4xl mx-auto">
+          <form
+            onSubmit={handleSendMessage}
+            className="flex w-full items-center space-x-2"
+          >
+            <Input
+              id="message"
+              placeholder="Type your message here..."
+              className="flex-1"
+              autoComplete="off"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              disabled={isLoading}
+            />
+            <Button
+              type="submit"
+              size="icon"
+              disabled={isLoading || !inputValue.trim()}
+              aria-label="Send message"
+            >
+              <Send className="h-4 w-4" />
+            </Button>
+          </form>
+        </div>
+      </footer>
     </div>
   );
 }
