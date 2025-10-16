@@ -26,7 +26,7 @@ const WEBHOOK_URL =
 
 export default function ChatWidget() {
   const [messages, setMessages] = useState<Message[]>([
-    { id: 1, text: "Hi 👋, how can we help?", sender: "bot" },
+    { id: 1, text: "My name is Iris. How can I assist you today?", sender: "bot" },
   ]);
   const [inputValue, setInputValue] = useState("");
   const [chatId, setChatId] = useState<string | null>(null);
@@ -104,7 +104,10 @@ export default function ChatWidget() {
   return (
     <div className="flex flex-col h-screen bg-background">
       <header className="bg-primary text-primary-foreground p-4 shadow-md">
-        <h1 className="text-xl font-bold font-headline">Chatty</h1>
+        <h1 className="text-xl font-bold font-headline">I'm IRIS. I'm here to help you 24/7.</h1>
+        <h2 className="text-l font-bold font-headline">***** CONTROLLED UNCLASSIFIED INFORMATION (CUI) *****
+
+</h2>
       </header>
       <div className="flex-1 overflow-hidden">
         <ScrollArea className="h-full" viewportRef={scrollAreaViewport}>

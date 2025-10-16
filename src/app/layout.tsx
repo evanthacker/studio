@@ -3,8 +3,8 @@ import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Chatty',
-  description: 'A modern chat widget app',
+  title: 'IRIS - Your 24/7 AI Assistant',
+  description: 'A trusted AI assistant for all your needs, available anytime, anywhere.',
 };
 
 export default function RootLayout({
